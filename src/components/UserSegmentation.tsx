@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Tag, Plus, X, Users } from 'lucide-react';
+import { Tag, Plus, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 interface UserTag {
@@ -14,7 +14,7 @@ interface SegmentationProps {
   entryEmail: string;
 }
 
-export default function UserSegmentation({ entryId, entryEmail }: SegmentationProps) {
+export default function UserSegmentation({ entryId, entryEmail: _entryEmail }: SegmentationProps) {
   const [tags, setTags] = useState<UserTag[]>([]);
   const [newTag, setNewTag] = useState('');
   const [loading, setLoading] = useState(true);

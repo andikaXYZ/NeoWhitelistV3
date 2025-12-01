@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Award, Crown, Star, Zap, TrendingUp, Check } from 'lucide-react';
+import { Award, Crown, Star, Zap, Check } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 interface Milestone {

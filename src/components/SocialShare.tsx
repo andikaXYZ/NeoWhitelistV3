@@ -5,7 +5,7 @@ interface SocialShareProps {
   userName: string;
 }
 
-export default function SocialShare({ referralLink, userName }: SocialShareProps) {
+export default function SocialShare({ referralLink, userName: _userName }: SocialShareProps) {
   const shareText = `Join me on Neo Whitelist! Sign up with my link and we both move up the list 🚀`;
 
   const handleShare = (platform: string) => {

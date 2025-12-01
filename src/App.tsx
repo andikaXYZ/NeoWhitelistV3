@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { authService, AuthUser } from './lib/auth';
 import { organizationService, Organization } from './lib/organizations';
 import { landingPageService } from './lib/landingPageBuilder';
+import { logger } from './utils/logger';
 import GlobalShowcase from './components/GlobalShowcase';
 import OrgLandingPage from './components/OrgLandingPage';
 import CustomLandingPage from './components/CustomLandingPage';
@@ -84,7 +85,7 @@ function App() {
         setOrganization(orgs[0]);
       }
     } catch (error) {
-      console.error('Error loading organization:', error);
+      logger.error('Failed to load user organization', error, { context: 'App.loadUserOrganization' });
     }
   };
 
@@ -116,13 +117,18 @@ function App() {
   };
 
   const handleWaitlistSuccess = (email: string) => {
+    console.log('[App] Waitlist success with email:', email);
     setUserEmail(email);
     setShowWaitlistForm(false);
     setShowSuccessModal(true);
   };
 
-  const handleViewDashboard = () => {
+  const handleViewDashboard = async () => {
+    console.log('[App] View dashboard for email:', userEmail);
     setShowSuccessModal(false);
+    // Wait 2 seconds for database to sync before loading dashboard
+    // This handles eventual consistency issues with Supabase
+    await new Promise(resolve => setTimeout(resolve, 2000));
     setView('user-dashboard');
   };
 
@@ -173,6 +179,7 @@ function App() {
         )}
         {showSuccessModal && (
           <SuccessModal
+            userEmail={userEmail}
             onClose={() => setShowSuccessModal(false)}
             onViewDashboard={handleViewDashboard}
           />

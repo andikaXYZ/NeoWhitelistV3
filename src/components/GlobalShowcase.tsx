@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Rocket, Users, TrendingUp, Sparkles, ArrowRight, Crown, Calendar, Gift, BarChart3, Zap, Shield, Star, LogIn, CheckCircle2, Mail, Globe, Lock } from 'lucide-react';
+import { Rocket, Users, TrendingUp, Sparkles, ArrowRight, Crown, Calendar, Gift, BarChart3, Zap, Star, LogIn, CheckCircle2, Mail, Globe, Lock } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import ThemeToggle from './ThemeToggle';
 import AuthModal from './AuthModal';

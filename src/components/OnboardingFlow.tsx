@@ -8,7 +8,7 @@ interface OnboardingFlowProps {
   onComplete: (orgId: string) => void;
 }
 
-export default function OnboardingFlow({ userId, userEmail, onComplete }: OnboardingFlowProps) {
+export default function OnboardingFlow({ userId, userEmail: _userEmail, onComplete }: OnboardingFlowProps) {
   const [step, setStep] = useState(1);
   const [orgName, setOrgName] = useState('');
   const [orgSlug, setOrgSlug] = useState('');
@@ -31,10 +31,14 @@ export default function OnboardingFlow({ userId, userEmail, onComplete }: Onboar
     }
 
     try {
+      console.log('[Onboarding] Checking slug availability:', slug);
       const available = await organizationService.checkSlugAvailability(slug);
+      console.log('[Onboarding] Slug available:', available);
       setSlugAvailable(available);
     } catch (err) {
       console.error('Error checking slug:', err);
+      // Default to available on error to not block user
+      setSlugAvailable(true);
     }
   };
 
@@ -137,10 +141,17 @@ export default function OnboardingFlow({ userId, userEmail, onComplete }: Onboar
                 onClick={() => setStep(2)}
                 disabled={!orgName || !orgSlug || !slugAvailable}
                 className="w-full py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                title={!slugAvailable ? 'Waiting for slug availability check or slug already taken' : ''}
               >
                 Continue
                 <ArrowRight className="w-5 h-5" />
               </button>
+
+              {!slugAvailable && orgSlug && (
+                <p className="text-sm text-yellow-400 mt-2 text-center">
+                  {slugAvailable === null ? '⏳ Checking availability...' : 'Slug already taken - try a different name'}
+                </p>
+              )}
             </div>
           )}
 

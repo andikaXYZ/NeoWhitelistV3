@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Users, TrendingUp, Mail, Download, Settings, Send, X, ArrowLeft, Check, Code, FileText, Zap, BarChart3, Calendar, ExternalLink, Copy, Layout } from 'lucide-react';
+import { Users, TrendingUp, Mail, Download, Settings, Send, ArrowLeft, Check, Code, FileText, Zap, BarChart3, ExternalLink, Copy, Layout } from 'lucide-react';
 import { supabase, WaitlistEntry } from '../lib/supabase';
-import { organizationService, Organization } from '../lib/organizations';
+import { Organization } from '../lib/organizations';
 import AnalyticsDashboard from './AnalyticsDashboard';
 import CampaignScheduler from './CampaignScheduler';
 import LandingPageBuilder from './LandingPageBuilder';
@@ -18,15 +18,17 @@ interface SmtpSettings {
   from_name: string;
 }
 
-interface EmailCampaign {
-  id?: string;
-  subject: string;
-  body: string;
-  recipient_count: number;
-  sent_count: number;
-  failed_count: number;
-  status: string;
-}
+// EmailCampaign interface removed - not currently used
+// Uncomment if needed for future email campaign features
+// interface EmailCampaign {
+//   id?: string;
+//   subject: string;
+//   body: string;
+//   recipient_count: number;
+//   sent_count: number;
+//   failed_count: number;
+//   status: string;
+// }
 
 interface AdminPanelProps {
   organizationId: string;
@@ -306,7 +308,8 @@ export default function AdminPanel({ organizationId, onLogout }: AdminPanelProps
               icon={<BarChart3 className="w-5 h-5" />}
               label="Analytics"
             />
-            <TabButton
+            {/* Email features hidden for demo - not yet fully functional */}
+            {/* <TabButton
               active={activeTab === 'campaigns'}
               onClick={() => setActiveTab('campaigns')}
               icon={<Calendar className="w-5 h-5" />}
@@ -323,7 +326,7 @@ export default function AdminPanel({ organizationId, onLogout }: AdminPanelProps
               onClick={() => setActiveTab('settings')}
               icon={<Settings className="w-5 h-5" />}
               label="SMTP Settings"
-            />
+            /> */}
           </div>
         </div>
       </nav>
@@ -833,7 +836,7 @@ function StatCard({
   icon,
   label,
   value,
-  color
+  color: _color
 }: {
   icon: React.ReactNode;
   label: string;

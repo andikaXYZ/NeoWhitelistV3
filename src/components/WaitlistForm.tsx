@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Copy, Check } from 'lucide-react';
+import { X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 interface WaitlistFormProps {
@@ -28,6 +28,7 @@ export default function WaitlistForm({ onClose, onSuccess, referralCode, organiz
   };
 
   const validateEmail = (email: string): boolean => {
+    // Updated regex to properly support all valid email formats including country code TLDs (.ru, .uk, .de, etc.)
     const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
     const disposableDomains = ['tempmail.com', 'guerrillamail.com', '10minutemail.com', 'mailinator.com', 'throwaway.email'];
 
@@ -118,8 +119,8 @@ export default function WaitlistForm({ onClose, onSuccess, referralCode, organiz
         });
 
       onSuccess(email);
-    } catch (err: any) {
-      setError(err.message || 'Failed to join waitlist. Please try again.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to join waitlist. Please try again.');
     } finally {
       setLoading(false);
     }

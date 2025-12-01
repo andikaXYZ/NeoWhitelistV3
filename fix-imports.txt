@@ -1,0 +1,38 @@
+# File: src/components/CampaignScheduler.tsx
+Remove: Clock, Edit
+
+# File: src/components/GlobalShowcase.tsx  
+Remove: Shield
+
+# File: src/components/LandingPage.tsx
+Remove: useState
+
+# File: src/components/MilestonesPanel.tsx
+Remove: TrendingUp
+
+# File: src/components/OnboardingFlow.tsx
+Remove: userEmail parameter
+
+# File: src/components/OrgLandingPage.tsx
+Remove: useState
+
+# File: src/components/SocialShare.tsx
+Remove: userName parameter
+
+# File: src/components/UserSegmentation.tsx
+Remove: Users, entryEmail parameter
+
+# File: src/components/WaitlistForm.tsx
+Remove: Copy, Check
+
+# File: src/lib/auth.ts
+Remove: event parameter
+
+# File: src/lib/landingPageBuilder.ts
+Remove: fetchError variable
+
+# File: src/lib/organizations.ts
+Remove: ownerId parameter (already fixed)
+
+# File: src/utils/performance.ts
+Remove: placeholder, T parameters

@@ -1,5 +1,24 @@
 // Editor components for landing page sections
 
+interface Feature {
+  icon?: string;
+  title?: string;
+  description?: string;
+}
+
+interface Testimonial {
+  name?: string;
+  role?: string;
+  content?: string;
+  quote?: string;
+  avatar?: string;
+}
+
+interface FAQ {
+  question?: string;
+  answer?: string;
+}
+
 interface EditorProps {
   content: Record<string, any>;
   updateField: (field: string, value: any) => void;
@@ -38,7 +57,7 @@ export function HeroMinimalEditor({ content, updateField, handleBlur }: EditorPr
 }
 
 export function FeaturesGridEditor({ content, updateField, handleBlur }: EditorProps) {
-  const features = content.features || [];
+  const features = (content.features as Feature[]) || [];
 
   const updateFeature = (index: number, field: string, value: string) => {
     const newFeatures = [...features];
@@ -51,7 +70,7 @@ export function FeaturesGridEditor({ content, updateField, handleBlur }: EditorP
   };
 
   const removeFeature = (index: number) => {
-    updateField('features', features.filter((_: any, i: number) => i !== index));
+    updateField('features', features.filter((_: Feature, i: number) => i !== index));
     handleBlur();
   };
 
@@ -70,7 +89,7 @@ export function FeaturesGridEditor({ content, updateField, handleBlur }: EditorP
       </div>
       <div className="space-y-3">
         <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Features</label>
-        {features.map((feature: any, index: number) => (
+        {features.map((feature: Feature, index: number) => (
           <div key={index} className="p-4 bg-slate-50 dark:bg-slate-900 rounded-lg space-y-2">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-slate-500">Feature {index + 1}</span>
@@ -171,7 +190,7 @@ export function StatsEditor({ content, updateField, handleBlur }: EditorProps) {
 }
 
 export function TestimonialsEditor({ content, updateField, handleBlur }: EditorProps) {
-  const testimonials = content.testimonials || [];
+  const testimonials = (content.testimonials as Testimonial[]) || [];
 
   const updateTestimonial = (index: number, field: string, value: string) => {
     const newTestimonials = [...testimonials];
@@ -184,7 +203,7 @@ export function TestimonialsEditor({ content, updateField, handleBlur }: EditorP
   };
 
   const removeTestimonial = (index: number) => {
-    updateField('testimonials', testimonials.filter((_: any, i: number) => i !== index));
+    updateField('testimonials', testimonials.filter((_: Testimonial, i: number) => i !== index));
     handleBlur();
   };
 
@@ -203,7 +222,7 @@ export function TestimonialsEditor({ content, updateField, handleBlur }: EditorP
       </div>
       <div className="space-y-3">
         <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Testimonials</label>
-        {testimonials.map((testimonial: any, index: number) => (
+        {testimonials.map((testimonial: Testimonial, index: number) => (
           <div key={index} className="p-4 bg-slate-50 dark:bg-slate-900 rounded-lg space-y-2">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-slate-500">Testimonial {index + 1}</span>
@@ -303,7 +322,7 @@ export function ContactEditor({ content, updateField, handleBlur }: EditorProps)
 }
 
 export function FAQEditor({ content, updateField, handleBlur }: EditorProps) {
-  const faqs = content.faqs || [];
+  const faqs = (content.faqs as FAQ[]) || [];
 
   const updateFAQ = (index: number, field: string, value: string) => {
     const newFAQs = [...faqs];
@@ -316,7 +335,7 @@ export function FAQEditor({ content, updateField, handleBlur }: EditorProps) {
   };
 
   const removeFAQ = (index: number) => {
-    updateField('faqs', faqs.filter((_: any, i: number) => i !== index));
+    updateField('faqs', faqs.filter((_: FAQ, i: number) => i !== index));
     handleBlur();
   };
 
@@ -335,7 +354,7 @@ export function FAQEditor({ content, updateField, handleBlur }: EditorProps) {
       </div>
       <div className="space-y-3">
         <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Questions & Answers</label>
-        {faqs.map((faq: any, index: number) => (
+        {faqs.map((faq: FAQ, index: number) => (
           <div key={index} className="p-4 bg-slate-50 dark:bg-slate-900 rounded-lg space-y-2">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-slate-500">FAQ {index + 1}</span>

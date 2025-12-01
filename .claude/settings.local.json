@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone:*)",
+      "Bash(node test-supabase.js:*)",
+      "Bash(npm install)",
+      "Bash(psql:*)",
+      "Bash(node run-migration.js:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm install:*)",
+      "Bash(node migrate-database.js:*)",
+      "Bash(node run-migrations-sequentially.js:*)",
+      "Bash(npm run test:run:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm run build:*)",
+      "Bash(node seed-demo-data.js:*)",
+      "WebSearch"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

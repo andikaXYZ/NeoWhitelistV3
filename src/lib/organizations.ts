@@ -18,11 +18,11 @@ export interface Organization {
 }
 
 export const organizationService = {
-  async createOrganization(name: string, slug: string, ownerId: string): Promise<Organization> {
+  async createOrganization(name: string, slug: string, _ownerId: string): Promise<Organization> {
+    // Note: ownerId parameter is ignored since the function uses auth.uid() internally
     const { data, error } = await supabase.rpc('create_organization_with_member', {
-      p_name: name,
-      p_slug: slug,
-      p_owner_id: ownerId,
+      org_name: name,
+      org_slug: slug,
     });
 
     if (error) throw error;

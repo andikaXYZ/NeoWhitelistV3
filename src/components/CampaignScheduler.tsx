@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, Send, Edit, Trash2, Plus } from 'lucide-react';
+import { Calendar, Send, Trash2, Plus } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 interface Campaign {

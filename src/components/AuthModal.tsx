@@ -39,7 +39,23 @@ export default function AuthModal({ onClose, onSuccess, initialMode = 'signin' }
         }
       }
     } catch (err: any) {
-      setError(err.message || 'Authentication failed. Please try again.');
+      // Enhanced error handling for better user feedback
+      let errorMessage = 'Authentication failed. Please try again.';
+
+      if (err.message) {
+        // Check for common Supabase Auth errors
+        if (err.message.includes('invalid email') || err.message.includes('Email address')) {
+          errorMessage = `Email address "${email}" is invalid. Please use a valid email address.`;
+        } else if (err.message.includes('already registered') || err.message.includes('already exists')) {
+          errorMessage = 'This email is already registered. Please sign in instead.';
+        } else if (err.message.includes('password')) {
+          errorMessage = 'Password must be at least 6 characters long.';
+        } else {
+          errorMessage = err.message;
+        }
+      }
+
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

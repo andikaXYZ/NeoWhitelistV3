@@ -23,7 +23,7 @@ export interface LandingPageTemplate {
 
 export const landingPageService = {
   async getOrCreateTemplate(organizationId: string): Promise<LandingPageTemplate> {
-    const { data: existing, error: fetchError } = await supabase
+    const { data: existing } = await supabase
       .from('landing_page_templates')
       .select('*')
       .eq('organization_id', organizationId)

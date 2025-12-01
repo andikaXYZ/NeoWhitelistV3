@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Rocket, Users, Gift, TrendingUp, Sparkles } from 'lucide-react';
 import { Organization } from '../lib/organizations';
 import { supabase } from '../lib/supabase';
